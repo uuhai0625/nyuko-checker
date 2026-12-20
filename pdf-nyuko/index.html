@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script>
+  (function() {
+    var GA_ID = 'G-X3D5LHK698';
+    var isLocalDev = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
+    if (isLocalDev) return;
+    try { if (/[?&]no_ga=0(&|$)/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1(&|$)/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同人誌のPDF入稿で見ること|Wordの書き出し・塗り足し・フォント埋め込み</title>
+<meta name="description" content="同人誌の本文をPDFで入稿する前に見ることのまとめ。Wordで書き出すときの用紙サイズと画像の設定、塗り足し、フォントの埋め込み、ファイル名。印刷所5社の公式ガイドの共通点と違いを整理し、無料のチェッカーで確かめる方法も載せました。">
+<link rel="canonical" href="https://uuhai0625.github.io/nyuko-checker/pdf-nyuko/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="uuhai0625のツール">
+<meta property="og:title" content="同人誌のPDF入稿で見ること|Wordの書き出し・塗り足し・フォント">
+<meta property="og:description" content="Wordで書き出すときの設定、塗り足し、フォントの埋め込み、ファイル名。PDFで入稿する前に見ることのまとめ。">
+<meta property="og:url" content="https://uuhai0625.github.io/nyuko-checker/pdf-nyuko/">
+<meta property="og:image" content="https://uuhai0625.github.io/nyuko-checker/og.png">
+<meta property="og:image:alt" content="同人誌のPDF入稿で見ること(入稿まえチェッカー)">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "同人誌のPDF入稿で見ること|Wordの書き出し・塗り足し・フォント埋め込み",
+  "description": "同人誌の本文をPDFで入稿する前に見ることのまとめ。Wordで書き出すときの用紙サイズと画像の設定、塗り足し、フォントの埋め込み、ファイル名。印刷所5社の公式ガイドの共通点と違いを整理し、無料のチェッカーで確かめる方法も載せました。",
+  "image": "https://uuhai0625.github.io/nyuko-checker/og.png",
+  "publisher": { "@type": "Person", "name": "uuhai0625", "url": "https://x.com/uuhai0625" },
+  "url": "https://uuhai0625.github.io/nyuko-checker/pdf-nyuko/",
+  "mainEntityOfPage": "https://uuhai0625.github.io/nyuko-checker/pdf-nyuko/",
+  "inLanguage": "ja",
+  "datePublished": "2026-12-21T09:00:00+09:00",
+  "dateModified": "2026-12-21T09:00:00+09:00",
+  "author": { "@type": "Person", "name": "uuhai0625", "url": "https://x.com/uuhai0625" }
+}
+</script>
+<style>
+  :root {
+    --bg: #f4f4ef; --panel: #ffffff; --border: #dfdccf; --text: #2a2c2a; --muted: #5c5e56;
+    --accent: #2f5d50; --accent-dark: #22463c; --soft: #edf3f0; --warn-bg: #fff4e0; --warn-text: #7a4b00; --focus: #2560c4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+  header { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; padding: 14px 20px; }
+  header a { color: #fff; font-weight: bold; text-decoration: none; }
+  header a:hover { text-decoration: underline; }
+  header a:focus-visible { outline-color: #fff; }
+  main { max-width: 860px; margin: 0 auto; padding: 22px 16px 50px; }
+  article { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+  h1 { font-size: 1.4rem; line-height: 1.5; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 30px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  h3 { font-size: 1rem; margin: 18px 0 6px; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 14px; }
+  .point { background: var(--soft); border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
+  .point ul { margin: 0; padding-left: 1.2em; }
+  .note { border-left: 4px solid var(--warn-text); background: var(--warn-bg); padding: 10px 14px; border-radius: 6px; font-size: .92rem; margin: 12px 0; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 8px 0; }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  thead th { background: #f7f6f1; }
+  tbody th { background: #fbfaf6; }
+  code { background: #f0efe8; padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+  ol li, ul li { margin: 4px 0; }
+  a { color: var(--accent-dark); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .cta { margin: 28px 0 8px; padding: 16px 18px; border: 2px solid var(--accent); border-radius: 12px; background: var(--soft); }
+  .cta h2 { margin-top: 0; border: 0; padding: 0; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: bold; text-decoration: none; }
+  .btn:hover { background: var(--accent-dark); }
+  .src { font-size: .82rem; color: var(--muted); }
+  footer { text-align: center; font-size: .82rem; color: var(--muted); padding: 10px 16px 30px; }
+  footer a { color: inherit; }
+  @media (max-width: 600px) {
+    article { padding: 16px 14px; }
+    h1 { font-size: 1.2rem; }
+    table { font-size: .84rem; }
+    table.cards, table.cards tbody, table.cards tr, table.cards th, table.cards td { display: block; width: 100%; }
+    table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.cards tr { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+    table.cards th, table.cards td { border: 0; border-bottom: 1px solid var(--border); }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td[data-label]::before { content: attr(data-label) ": "; display: block; color: var(--muted); font-size: .78rem; font-weight: bold; }
+  }
+</style>
+</head>
+<body>
+<header><a href="../">入稿まえチェッカー</a></header>
+<main>
+<article>
+<h1>同人誌のPDF入稿で見ること|Wordの書き出し・塗り足し・フォント埋め込み</h1>
+<p class="meta">更新日: 2026年12月21日 ・ 同人誌の本文をPDFで入稿する方向け(Wordなどで書いた小説本が中心) ・ 書いた人: 入稿まえチェッカーの作者</p>
+
+<p>同人誌の本文をPDFで入稿するときに特に気をつけたいのは、「ページの大きさ」と「フォント」です。このページでは、同人誌印刷所5社の公式の入稿ガイドから、共通する点と案内が分かれる点をまとめました。数字は目安です。最後は必ず、使う印刷所の入稿ガイドで確かめてください。</p>
+
+<section class="point" aria-label="このページの要点">
+<ul>
+<li>まず、使う印刷所が<b>塗り足し</b>を求めるかを確かめます。塗り足しは、紙を切るときのずれで端に白い線が出ないよう、切る位置(仕上がり線)の外側に絵や色をはみ出させておく部分です。紙の端まで絵や色がない小説の本文なら、塗り足しなしでよいとする印刷所もあります</li>
+<li>求められたら、ページの大きさを上下左右に<b>3mm</b>ずつ足した大きさにします(A5なら154×216mm、B5なら188×263mm)</li>
+<li>フォントは<b>すべて埋め込み</b>にします(使った文字だけを埋め込む「サブセット」でかまいません)</li>
+<li>Wordで書き出すときは、<b>画像の圧縮をオフ</b>にし、PDF/Aの項目がオンになっていないかを見ます</li>
+<li>ページ数は<b>表紙の4ページを含めて</b>数えます(5社とも同じ)</li>
+</ul>
+</section>
+<p>書き出したPDFのページの大きさ・塗り足し・ページ数・埋め込まれていないフォントは、<a href="../">入稿まえチェッカー</a>(無料・登録なし)に入れると一覧で確かめられます。</p>
+
+<h2 id="muki">PDF入稿が向いている原稿</h2>
+<p>PDFは、文章の本(小説・評論)の入稿でよく使われます。WordなどからPDFに書き出すと、文字の並びをそのまま印刷所に渡せるからです。小説本ではPDFを推奨している印刷所もあります。</p>
+<p>漫画・イラストの原稿は、PSDやPNGでの入稿を基本にしている印刷所が多いです。イラストソフトで描いた原稿はPDFよりPSDで書き出すよう勧める所もあります。PDFとPSDなどを混ぜて入稿できる印刷所も多いので、文章のページはPDF、挿絵はPSDのように分けることもできます(分け方は<a href="#matome">下の「ファイルのまとめ方」</a>)。</p>
+
+<h2 id="mae">PDFを書き出す前にそろえること</h2>
+<div class="table-wrap">
+<table class="cards" role="table" aria-labelledby="mae">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">項目</th><th scope="col" role="columnheader">目安</th><th scope="col" role="columnheader">気をつけること</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">ページの大きさ</th><td role="cell" data-label="目安">塗り足しが要るなら、仕上がりサイズ+上下左右3mm(A5は154×216mm、B5は188×263mm)</td><td role="cell" data-label="気をつけること">Wordで「A5」を選んだまま書き出すと、塗り足しなしの148×210mmになります。塗り足し込みを求められたら、用紙サイズを直してから書き出します</td></tr>
+<tr role="row"><th scope="row" role="rowheader">文字の位置</th><td role="cell" data-label="目安">仕上がり線より内側に余白をとる</td><td role="cell" data-label="気をつけること">紙を切る位置は少しずれることがあります。ページ番号(ノンブル)や本文は、仕上がり線から3mm以上内側に入れるよう案内する印刷所が多いです</td></tr>
+<tr role="row"><th scope="row" role="rowheader">フォント</th><td role="cell" data-label="目安">すべて埋め込み(サブセットでよい)</td><td role="cell" data-label="気をつけること">埋め込まれていないと、印刷所の環境で別の文字に置き換わることがあります。フォントの使用条件で埋め込みができないものは、書き出しても埋め込まれないので、別のフォントに替えます。IllustratorやInDesignで作る場合は、文字を図形に変える「アウトライン化」でもかまいません(あとで文字を直せなくなります)</td></tr>
+<tr role="row"><th scope="row" role="rowheader">画像の解像度</th><td role="cell" data-label="目安">カラー350dpi、グレー600dpi(350以上)、白黒2階調(グレーを使わない白と黒だけの絵)600〜1200dpi</td><td role="cell" data-label="気をつけること">書き出すときに画像が圧縮されると、解像度が下がります。画像の圧縮をすべてオフにするよう案内する印刷所もあります。Wordの設定は<a href="#word">下の手順</a>にあります</td></tr>
+<tr role="row"><th scope="row" role="rowheader">PDFの形式</th><td role="cell" data-label="目安">印刷所が示す形式に合わせる(PDF/X-1aや、PDF1.3以降の版など)</td><td role="cell" data-label="気をつけること">PDF/X-1aは、IllustratorやInDesignなどで選べる印刷向けの形式です。Wordで書き出すなら、ふつうのPDFでよいことが多いです。<b>PDF/A</b>(長く保存するための形式)は受け付けない所もあります</td></tr>
+<tr role="row"><th scope="row" role="rowheader">トンボ</th><td role="cell" data-label="目安">印刷所の案内に合わせる</td><td role="cell" data-label="気をつけること">トンボは、紙を切る位置を示す四隅の目印です。残すよう求める所、残さないよう求める所、どちらでもよい所があり、そろっていません。Wordで書いた本文には、ふつうトンボは付きません</td></tr>
+<tr role="row"><th scope="row" role="rowheader">保護</th><td role="cell" data-label="目安">パスワード・制限なし</td><td role="cell" data-label="気をつけること">一般的な注意です。開くパスワードや、印刷・編集の制限が付いたPDFは、印刷所で開けないことがあります</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="word">WordからPDFにするとき</h2>
+<p>Wordのファイルのまま受け付ける印刷所もありますが、使えるバージョンや環境が限られていて、それ以外はPDFにして入稿するよう案内している所が多いです。Microsoft Wordで作った本文は、次の順にするとずれが起きにくくなります。メニューの名前や場所は、Wordの版やWindows・Macで少し違います。</p>
+<ol>
+<li>「レイアウト」→「サイズ」→「その他の用紙サイズ」で、用紙の幅と高さを入れます。塗り足しが要るなら、A5は幅154mm・高さ216mm、B5は幅188mm・高さ263mmです</li>
+<li>余白は紙の端から測ります。塗り足しの3mmも含めて決めてから、本文を流し込みます。あとで用紙の大きさを変えると、ページ数が変わります</li>
+<li>挿絵などの画像を入れるときは、「ファイル」→「オプション」→「詳細設定」の「イメージのサイズと画質」で、「ファイル内のイメージを圧縮しない」にチェックを入れます。初期設定のままだと、画像が小さく圧縮されます</li>
+<li>「名前を付けて保存」で形式をPDFにします。保存の画面の「最適化」は「標準(オンライン発行および印刷)」を選びます(「最小サイズ」だと画像が粗くなります)。「オプション」にPDF/Aの項目があれば、PDF/Aを受け付けない印刷所ではオフにします</li>
+<li>書き出したPDFを開いて、ページ数・改ページの位置・ルビや縦中横(縦書きの中で数字などを横に並べる設定)の崩れがないかを見ます</li>
+</ol>
+
+<h2 id="matome">ファイルのまとめ方とファイル名</h2>
+<ul>
+<li>本文はPDF1つにまとめるのが基本です。できるだけ1つのファイルにまとめるよう案内する印刷所もあります</li>
+<li>挿絵をPSDなどで別に入れる場合は、扱いが分かれます。PDFの挿絵のページを白紙で空けておく所と、PDFをそこで分けて書き出す所があります</li>
+<li>分けるときは、ファイル名をページ番号と同じ数字にします。何ページ分かを入れたPDFは<code>004-016.pdf</code>のように範囲で付けると分かりやすくなります</li>
+<li>ファイル名は半角英数字にし、桁をそろえます(<code>3</code>ではなく<code>003</code>など。何桁にするかは印刷所の案内に合わせます)</li>
+<li>本文のPDFのページ数に表紙の4を足して、製本の決まりに合うかを見ます。中綴じ(真ん中をホチキスで留める薄い本)は4の倍数です。無線綴じ(背をのりで固める本)の単位は印刷所によって違います</li>
+</ul>
+
+<h2 id="ato">書き出したPDFの確かめ方</h2>
+<ul>
+<li><b>フォント:</b> Adobe Acrobat Reader(無料)で「ファイル」(新しい画面では左上の「メニュー」)→「文書のプロパティ」を開きます。「フォント」のタブで、すべてのフォントに「埋め込みサブセット」か「埋め込み」と出ているかを見ます</li>
+<li><b>ページの大きさ:</b> 同じ「文書のプロパティ」の「概要」に、ページサイズが出ます。塗り足しが要るなら、塗り足し込みの寸法になっているかを見ます</li>
+<li><b>見た目:</b> 拡大して、画像が粗くなっていないか、文字が化けていないかを見ます。Macの標準の機能で書き出したPDFは、画像が消えるなどの不具合が出ることがあると案内している印刷所もあります。別の環境で開いて確かめると、より安心です</li>
+</ul>
+
+<section class="cta" aria-labelledby="ctaTitle">
+<h2 id="ctaTitle">書き出したPDFを、まとめて確かめる</h2>
+<p class="src">このページを書いた人が作っている無料ツールです。</p>
+<p>入稿まえチェッカーにPDFを読み込むと、ページの大きさ・塗り足し・ページ数・埋め込まれていないフォントを一覧にします。たとえば、Wordで「A5」のまま書き出したPDFなら、148×210mmで塗り足しなしと出ます。</p>
+<p>パスワードや制限の付いたPDFにも注意を出します。PSD・PNGと混ぜて読み込むこともできます。ファイルはブラウザの中だけで読み、外には送りません。PDFの中の画像の解像度は、まだ見られません。</p>
+<p><a class="btn" href="../">入稿まえチェッカーを使う</a></p>
+<p class="src">チェック結果は目安です。入稿の前には、使う印刷所の入稿ガイドで最終確認してください。</p>
+</section>
+
+<p class="src">このページの数字と注意は、同人誌印刷所5社の公式の入稿ガイド(2026年11月20日に確認)と、PDF入稿の一般的な注意をまとめたものです。Wordの操作はMicrosoft Word(Windows版)の画面にもとづきます。特定の印刷所の決まりを示すものではなく、内容どおりに作れば入稿が通ることを保証するものでもありません。入稿の決まりは変わることがあるので、使う印刷所の最新の案内を確かめてください。</p>
+
+<h2 id="related">同人誌づくりの関連ページ</h2>
+<ul>
+<li><a href="../">入稿まえチェッカー</a>(原稿データのサイズ・解像度・ページ数を確かめる)</li>
+<li><a href="../anso-genko/">アンソロ主催の原稿の集め方</a></li>
+<li><a href="https://uuhai0625.github.io/genko-page-calc/">原稿用紙換算・小説ページ数計算</a></li>
+<li><a href="https://uuhai0625.github.io/daiwari-maker/">台割作成ツール</a>(ページの並びを決める)</li>
+<li><a href="https://uuhai0625.github.io/sehaba-calc/">同人誌 背幅計算</a></li>
+</ul>
+</article>
+</main>
+<footer>
+  <p>作成: uuhai0625(個人開発) ・ 不具合・ご質問は<a href="https://x.com/uuhai0625" rel="noopener">X(@uuhai0625)</a>へ ・ <a href="https://uuhai0625.github.io/" rel="noopener">ほかのツール</a></p>
+  <p>アクセス解析にGoogle Analyticsを使っています(見たページのURLなど。くわしくは<a href="../#anshin">データの扱いについて</a>)。</p>
+</footer>
+</body>
+</html>
